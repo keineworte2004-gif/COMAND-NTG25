@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: ZIP entpacken
-        run: unzip -o COMAND_NTG25_Buildprojekt.zip -d projekt
+        run: unzip -o COMAND_Universal.zip -d projekt
 
       - uses: actions/setup-java@v4
         with:
