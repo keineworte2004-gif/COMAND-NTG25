@@ -1,0 +1,39 @@
+name: COMAND APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ZIP entpacken
+        run: unzip -o COMAND_NTG25_Buildprojekt.zip -d projekt
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+
+      - name: APK erstellen
+        working-directory: projekt
+        run: gradle assembleDebug --no-daemon
+
+      - name: APK umbenennen
+        run: cp projekt/app/build/outputs/apk/debug/app-debug.apk COMAND_NTG25.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: COMAND-APK
+          path: COMAND_NTG25.apk
